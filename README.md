@@ -32,6 +32,10 @@ Put your repository address in `src/lib/config.ts` (`GITHUB_URL`) to show the so
 
 Emails are shown as text. An Outlook `.msg` email that stores its text only as RTF opens without the text.
 
+## Tests
+
+`npm test` checks email parsing, clean-up and threading. No extra packages needed.
+
 ## Test data
 
 `node generate-test-emls.js` creates 150 sample emails in `test-emls/` (not stored in git).

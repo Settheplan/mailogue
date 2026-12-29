@@ -101,10 +101,13 @@ src/
 - Поиск по сообщениям
 - Экспорт в .html
 - Timeline.tsx
-- Автотесты
 - Улучшение визуала (шрифт, расположение)
 - Vercel деплой
 - Генератор тестовых .eml (generate-test-emls.js, 150 файлов; папка test-emls не хранится в git)
 
 ### Публикация
 - next.config.js: output export → статический сайт в out/, next start не используется
+
+### Тесты
+- npm test → tests/run.js (без библиотек, .ts подключает tests/load-ts.js)
+- tests/fixtures/outlook.msg — вымышленное письмо; настоящие письма в тесты не добавлять
