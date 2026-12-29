@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Цвет пузыря зависит от отправителя, в ночной теме он приглушён */
+.bubble { background-color: var(--bubble); }
+.dark .bubble { background-color: var(--bubble-dark); }
+
+@media print {
+  .no-print { display: none !important; }
+  body, main { background: white !important; }
+
+  /* Заголовок чата не режется и не остаётся один внизу страницы */
+  .chat-heading {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  .break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Длинное письмо начинается сразу под именем и делится между страницами */
+  .print-split .bubble-row { display: block; }
+  .print-split .bubble {
+    width: fit-content;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    orphans: 3;
+    widows: 3;
+  }
+  .bubble-head { break-after: avoid; }
+
+  /* Сохраняем пузыри как есть */
+  .bubble {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Аватары печатаем с цветом */
+  .rounded-full {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Убираем тень, но сохраняем фон */
+  .shadow-sm { box-shadow: none !important; }
+
+  /* Разделители между чатами */
+  .border-dashed {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Страница */
+  @page {
+    margin: 15mm;
+    size: A4;
+  }
+}
