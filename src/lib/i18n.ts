@@ -24,7 +24,7 @@ const ru = {
   dropHint: 'Можно несколько файлов сразу',
   heroTitle: 'Письма в виде чата',
   heroText: 'Соберите отдельные файлы .eml и .msg в понятную переписку и сохраните её в PDF.',
-  privacy: 'Файлы не покидают ваш браузер. Ничего не загружается на сервер.',
+  privacy: 'Письма не покидают ваш браузер и не загружаются на сервер.',
   trySample: 'Посмотреть пример',
   benefits: [
     { title: 'Всё по порядку', text: 'Письма выстраиваются по датам: ваши справа, чужие слева.' },
@@ -96,7 +96,7 @@ const en: Dict = {
   dropHint: 'You can add several files at once',
   heroTitle: 'Read your emails as a chat',
   heroText: 'Turn separate .eml and .msg files into one clear conversation and save it as PDF.',
-  privacy: 'Files never leave your browser. Nothing is uploaded to a server.',
+  privacy: 'Your emails never leave your browser and are not uploaded to a server.',
   trySample: 'See an example',
   benefits: [
     { title: 'Everything in order', text: 'Emails are sorted by date: yours on the right, others on the left.' },

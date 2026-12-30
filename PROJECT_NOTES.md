@@ -5,7 +5,7 @@
 - Node 16 (nvm), glibc 2.27 (Ubuntu 18.04)
 - react-dropzone
 - Парсинг EML 100% client-side (свой parser.ts, без mailparser/emailjs)
-- Vercel Hobby (бесплатно, донаты разрешены)
+- Хостинг: Vercel, статический сайт
 
 ## Структура
 src/
@@ -22,7 +22,7 @@ src/
 ├── lib/msg-parser.ts, cfb.ts — формат Outlook .msg и его контейнер, без зависимостей
 ├── lib/owner.ts            — чьи письма показывать справа
 ├── lib/sample.ts           — вымышленная переписка для «Посмотреть пример»
-├── lib/config.ts           — APP_NAME, GITHUB_URL (пусто = ссылка скрыта)
+├── lib/config.ts           — APP_NAME, GITHUB_URL, SITE_URL
 ├── app/icon.svg, components/Logo.tsx — значок (рисунок общий, менять в обоих)
 ├── lib/clean-body.ts       — отделяет текст от цитат, подвалов и служебных ссылок
 ├── lib/threads.ts          — sameThread, groupByThread, matchConversation
@@ -37,7 +37,7 @@ src/
 ### Архитектура
 - Плоская хронология внутри Conversation (sorted by date asc)
 - Цепочка (sameThread): общие Message-ID/References/In-Reply-To ЛИБО одинаковая тема
-  (без Re:/Fwd:/[тег]/ITT-123) + минимум 2 общих адреса (From, To, Cc, Reply-To)
+  (без Re:/Fwd:/[тег]/ABC-123) + минимум 2 общих адреса (From, To, Cc, Reply-To)
 - Одна цепочка при первой загрузке → чат сразу; несколько → ThreadOrganizer
 - Продолжение открытой цепочки добавляется само; новая цепочка → ThreadOrganizer
 - extractEmails: "Name <email>" → "email" (lowercase)
@@ -81,9 +81,9 @@ src/
 - window.print() + @media print
 - print-color-adjust: exact (сохраняет цвета пузырей/аватаров)
 - Короткое письмо не режется (break-inside-avoid), длиннее ~25 строк делится (print-split)
-- .no-print: FileUploader, кнопки, ✕, ▾/▸, время, диалог
-- @page { margin: 10mm }
-- localhost:3000 убирается через галочку "Заголовки и колонтитулы" в диалоге печати
+- .no-print: загрузка, кнопки, диалог, скрытый текст
+- @page { margin: 15mm }
+- Адрес сайта по краям убирается через галочку "Заголовки и колонтитулы" в диалоге печати
 
 ### TypeScript
 - tsconfig: target es5, paths @/* → ./src/*
@@ -94,20 +94,11 @@ src/
 - fixMojibake не покрывает все случаи (зависит от почтового клиента)
 - Если EML без Message-ID — дедупликация по from|date|subject
 - react-dropzone может fire onDrop дважды (защита: lockRef 500ms)
-- localhost:3000 в PDF — только через галочку в диалоге печати
 
-## TODO / P2
-- Превью картинок из вложений (inline)
-- Поиск по сообщениям
-- Экспорт в .html
-- Timeline.tsx
-- Улучшение визуала (шрифт, расположение)
-- Vercel деплой
-- Генератор тестовых .eml (generate-test-emls.js, 150 файлов; папка test-emls не хранится в git)
-
-### Публикация
+## Публикация
 - next.config.js: output export → статический сайт в out/, next start не используется
+- public/social-preview.png — картинка для ссылок в мессенджерах и README
 
-### Тесты
+## Тесты
 - npm test → tests/run.js (без библиотек, .ts подключает tests/load-ts.js)
 - tests/fixtures/outlook.msg — вымышленное письмо; настоящие письма в тесты не добавлять

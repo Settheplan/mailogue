@@ -1,6 +1,8 @@
 # Mailogue
 
-**EML & MSG chat viewer**
+**EML & MSG chat viewer** · [Try it online](https://mailogue.vercel.app)
+
+![Mailogue shows separate emails as a chat](public/social-preview.png)
 
 Turn `.eml` and `.msg` files into a readable, chronological chat and save it as PDF. Everything runs in your browser: files are never uploaded.
 
