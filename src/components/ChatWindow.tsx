@@ -16,7 +16,7 @@ interface Props {
 
 export default function ChatWindow({ messages, title, owner, onRemove }: Props) {
   return (
-    <div className="space-y-2 px-4 py-4">
+    <div className="space-y-2 sm:px-4 py-4">
       {messages.map((msg, i) => (
         <Bubble
           key={msg.id}
@@ -64,8 +64,9 @@ function Bubble({ msg, prev, own, showSubject, onRemove }: BubbleProps) {
     <div
       className={`group flex items-start gap-3 ${printClass} ${own ? 'flex-row-reverse' : ''} ${isSameSender ? 'mt-1' : 'mt-4'}`}
     >
+      {/* На телефоне кружка нет: стороны и так видно, а место нужно тексту */}
       <div
-        className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
+        className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-xs font-bold text-white shrink-0"
         style={{ backgroundColor: msg.sender.color.replace('65%, 88%', '45%, 42%') }}
       >
         {getInitials(msg.sender.name)}
@@ -91,10 +92,10 @@ function Bubble({ msg, prev, own, showSubject, onRemove }: BubbleProps) {
           </div>
         )}
 
-        {/* Пузырь и кнопки рядом с ним */}
-        <div className={`bubble-row flex items-start gap-2 max-w-full ${own ? 'flex-row-reverse' : ''}`}>
+        {/* Пузырь и кнопки рядом с ним. На телефоне пузырь уже строки, чтобы стороны разошлись */}
+        <div className={`bubble-row flex items-start gap-2 w-full sm:w-auto max-w-full ${own ? 'flex-row-reverse' : ''}`}>
           <div
-            className={`bubble min-w-0 max-w-xl rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm text-gray-900 dark:text-gray-100 ${own ? 'rounded-tr-sm' : 'rounded-tl-sm'}`}
+            className={`bubble min-w-0 max-w-[82%] sm:max-w-xl rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm text-gray-900 dark:text-gray-100 ${own ? 'rounded-tr-sm' : 'rounded-tl-sm'}`}
             style={bubbleColors}
           >
             <p className={`whitespace-pre-wrap break-words ${collapsed ? 'line-clamp-2' : ''}`}>

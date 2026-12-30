@@ -12,7 +12,7 @@ import { APP_NAME, APP_TAGLINE } from '@/lib/config';
 import { parseEmailFile } from '@/lib/parser';
 import { detectOwner, ownerCandidates } from '@/lib/owner';
 import { sampleFiles } from '@/lib/sample';
-import { addMessages, buildConversation, conversationTitle } from '@/lib/conversations';
+import { addMessages, buildConversation, conversationTitle, participantsLabel } from '@/lib/conversations';
 import { groupByThread, matchConversation } from '@/lib/threads';
 import { I18nContext, useDetectedDict, useT } from '@/lib/i18n';
 import { Conversation, Message } from '@/types';
@@ -154,7 +154,7 @@ function Viewer() {
 
   return (
     <main className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <header className="no-print sticky top-0 z-50 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4 flex flex-wrap gap-2 items-center justify-between shadow-sm">
+      <header className="no-print sticky top-0 z-50 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 sm:px-6 py-4 flex flex-wrap gap-2 items-center justify-between shadow-sm">
         <p className="flex items-center gap-2 text-xl font-bold text-gray-800 dark:text-gray-100">
           <Logo /> {APP_NAME}
           <span className="hidden md:inline ml-1 text-sm font-normal text-gray-600 dark:text-gray-300">{APP_TAGLINE}</span>
@@ -172,9 +172,11 @@ function Viewer() {
             <>
               <button
                 onClick={() => { setConversations([]); setPending([]); setError(''); }}
-                className="flex items-center gap-1.5 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+                aria-label={t.clear}
+                title={t.clear}
+                className="flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition"
               >
-                <Icon name="close" /> {t.clear}
+                <Icon name="close" /> <span className="hidden sm:inline">{t.clear}</span>
               </button>
               <button
                 onClick={() => window.print()}
@@ -233,16 +235,22 @@ function Viewer() {
             <div className="chat-heading pt-2">
               <div className="relative my-4 break-inside-avoid">
                 <div className="border-t-[3px] border-gray-400 dark:border-gray-500" />
-                <div className="absolute top-1/2 left-2 -translate-y-1/2">
-                  <span className="bg-gray-50 dark:bg-gray-900 px-3 py-1 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase whitespace-nowrap">
-                    {conv.participants.map((p, i) => (
-                      <span key={i}>
-                        {i > 0 && <span className="text-lg mx-1">↔</span>}
-                        {p.split('@')[0]}
-                      </span>
-                    ))}
-                    <span className="text-gray-400 ml-2">({t.mails(conv.messages.length)})</span>
-                  </span>
+                <div className="absolute top-1/2 left-2 max-w-[calc(100%-1rem)] -translate-y-1/2">
+                  {/* Длинный список участников сокращается, число писем видно всегда */}
+                  <div
+                    title={participantsLabel(conv)}
+                    className="flex items-baseline bg-gray-50 dark:bg-gray-900 px-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase whitespace-nowrap"
+                  >
+                    <span className="truncate">
+                      {conv.participants.map((p, i) => (
+                        <span key={i}>
+                          {i > 0 && <span className="text-lg leading-none mx-1">↔</span>}
+                          {p.split('@')[0]}
+                        </span>
+                      ))}
+                    </span>
+                    <span className="shrink-0 text-gray-500 dark:text-gray-400 ml-2">({t.mails(conv.messages.length)})</span>
+                  </div>
                 </div>
               </div>
               <h2 className="px-4 text-sm font-semibold text-gray-600 dark:text-gray-300 break-words">
